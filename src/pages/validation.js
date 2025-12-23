@@ -39,6 +39,7 @@ function checkInputValidity(formElement, inputElement, settings) {
 }
 
 function toggleButtonState(inputList, buttonElement, settings) {
+  if (!buttonElement) return;
   if (inputList.some((input) => !input.validity.valid)) {
     buttonElement.classList.add(settings.inactiveButtonClass);
     buttonElement.disabled = true;

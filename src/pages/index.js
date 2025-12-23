@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const previewCaption = previewModal.querySelector(".modal__caption");
 
   const deleteModal = document.querySelector("#delete-card-modal");
-  const deleteForm = deleteModal.querySelector("form"); // ✅ added
+  const deleteForm = deleteModal.querySelector("form");
 
   const avatarModal = document.querySelector("#avatar-modal");
   const avatarForm = document.querySelector("#avatar-form");
@@ -186,7 +186,9 @@ document.addEventListener("DOMContentLoaded", () => {
     handleSubmit(makeRequest, evt, "Deleting...");
   }
 
-  deleteForm.addEventListener("submit", handleDeleteSubmit); // ✅ changed
+  if (deleteForm) {
+    deleteForm.addEventListener("submit", handleDeleteSubmit);
+  }
 
   const cancelDeleteBtn = deleteModal.querySelector(".modal__cancel-btn");
   if (cancelDeleteBtn) {
